@@ -5,6 +5,7 @@ import uuid
 from collections.abc import Iterator
 from contextlib import asynccontextmanager
 from pathlib import Path
+from typing import Annotated
 
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
@@ -48,7 +49,7 @@ def health() -> dict:
 
 
 @app.post("/upload", response_model=DocumentOut)
-def upload(file: UploadFile = File(...)) -> dict:
+def upload(file: Annotated[UploadFile, File(...)]) -> dict:
     filename = Path(file.filename or "").name
     ext = Path(filename).suffix.lower()
     if ext not in config.ALLOWED_EXTENSIONS:

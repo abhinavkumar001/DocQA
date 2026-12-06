@@ -26,8 +26,8 @@ ROOT = Path(__file__).resolve().parent.parent
 # Use a separate data folder so evaluation never touches your real documents.
 os.environ.setdefault("DATA_DIR", str(ROOT / "data_eval"))
 
-from app import database as db  # noqa: E402
-from app.rag import RAGPipeline  # noqa: E402
+from app import database as db
+from app.rag import RAGPipeline
 
 DATASET = ROOT / "evaluation" / "eval_dataset.json"
 SAMPLE_DOC = ROOT / "sample_docs" / "acme_remote_work_policy.txt"
@@ -64,9 +64,9 @@ def judge(question: str, ground_truth: str, sources: list[dict], answer: str) ->
     )
     try:
         raw = get_llm().generate(prompt)
-        match = re.search(r"\{.*\}", raw, re.S)
+        match = re.search(r"\{.*\}", raw, re.DOTALL)
         return json.loads(match.group(0)) if match else None
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         print(f"   judge failed: {exc}")
         return None
 
@@ -98,7 +98,13 @@ def main() -> None:
         if item.get("unanswerable"):
             if not args.no_judge:
                 result = pipeline.ask(question, doc_ids=[doc["id"]])
-                refused = bool(re.search(r"(couldn.t|could not|cannot|can.t) find", result["answer"], re.I))
+                refused = bool(
+                    re.search(
+                        r"(couldn.t|could not|cannot|can.t) find",
+                        result["answer"],
+                        re.IGNORECASE,
+                    )
+                )                
                 refusals.append(1.0 if refused else 0.0)
                 row.update(answer=result["answer"], refused_correctly=refused)
                 print(f"   refused correctly: {refused}")
