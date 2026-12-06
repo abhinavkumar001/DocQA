@@ -1,0 +1,38 @@
+[
+  {
+    "question": "How many days per week can hybrid employees work remotely?",
+    "ground_truth": "Up to three days per week.",
+    "evidence": "up to three days per week"
+  },
+  {
+    "question": "What are the core working hours?",
+    "ground_truth": "Core hours are 11:00 to 15:00 in the employee's local time zone.",
+    "evidence": "11:00 to 15:00"
+  },
+  {
+    "question": "How much is the home office stipend and the monthly internet reimbursement?",
+    "ground_truth": "A one-time $500 stipend and $50 per month internet reimbursement.",
+    "evidence": "one-time home office stipend of $500"
+  },
+  {
+    "question": "How soon must a lost or stolen device be reported?",
+    "ground_truth": "Within 24 hours to the IT security team.",
+    "evidence": "within 24 hours"
+  },
+  {
+    "question": "How many days can an employee work from another country each year, and how early must they apply?",
+    "ground_truth": "A maximum of 20 days per calendar year, with requests submitted to HR at least 30 days in advance.",
+    "evidence": "maximum of 20 days per calendar year"
+  },
+  {
+    "question": "How many days of paid sick leave do employees get, and does it roll over?",
+    "ground_truth": "12 days per year; unused days do not roll over.",
+    "evidence": "12 days of paid sick leave"
+  },
+  {
+    "question": "What is Acme's policy on paying salaries in cryptocurrency?",
+    "ground_truth": "NOT_FOUND",
+    "evidence": "",
+    "unanswerable": true
+  }
+]
