@@ -4,5 +4,5 @@ set -e
 cd "$(dirname "$0")"
 source .venv/bin/activate
 trap 'kill 0' EXIT
-uvicorn app.main:app --port 8000 &
-streamlit run frontend/streamlit_app.py --server.port 8501
+python -m uvicorn app.main:app --port 8000 &
+python -m streamlit run frontend/streamlit_app.py --server.port 8501
